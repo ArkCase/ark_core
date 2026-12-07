@@ -33,6 +33,7 @@ FROM "${BASE_IMG}"
 #
 # Basic Parameters
 #
+ARG FIPS
 ARG ARCH
 ARG OS
 ARG VER
@@ -69,12 +70,15 @@ ENV WEBAPPS_DIR="${TOMCAT_HOME}/webapps" \
 # Create some required directories
 #
 RUN --mount=type=bind,target=/src \
+    --mount=type=secret,id=ubuntu_pro_auth \
     mkdir -p "${HOME_DIR}" "${WORK_DIR}" && \
     groupadd --gid "${APP_GID}" "${APP_GROUP}" && \
     useradd  --uid "${APP_UID}" --gid "${APP_GROUP}" --groups "${ACM_GROUP},${TOMCAT_GROUP}" --create-home --home-dir "${HOME_DIR}" "${APP_USER}" && \
     rm -rf /tmp/* && \
     set-java "${JAVA}" && \
+    protool enable /run/secrets/ubuntu_pro_auth && \
     apt-get update && \
+    apt-get -y dist-upgrade -f && \
     apt-get -y install \
         imagemagick \
         libjmagick6-java \
@@ -83,6 +87,7 @@ RUN --mount=type=bind,target=/src \
         qpdf \
         tesseract-ocr \
       && \
+    protool disable && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* && \
     chmod go-r /var/log/fontconfig* && \
