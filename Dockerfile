@@ -83,7 +83,6 @@ RUN --mount=type=bind,target=/src \
         imagemagick \
         libjmagick6-java \
         libjmagick6-jni \
-        poppler-utils \
         qpdf \
         tesseract-ocr \
       && \
