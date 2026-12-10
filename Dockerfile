@@ -91,7 +91,7 @@ RUN --mount=type=bind,target=/src \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* && \
     chmod go-r /var/log/fontconfig* && \
-    ln -v "/usr/bin/convert" "/usr/bin/magick" && \
+    ln -sv "convert" "/usr/bin/magick" && \
     ln -sv "tesseract-ocr/5" "/usr/share/tesseract" && \
     ln -v "/usr/share/tesseract/tessdata/configs/pdf" "/usr/share/tesseract/tessdata/configs/PDF" && \
     rm -rf /tmp/* && \
